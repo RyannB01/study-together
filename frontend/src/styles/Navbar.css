@@ -1,0 +1,74 @@
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  height: var(--navbar-h);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 8px rgba(0,0,0,.06);
+}
+
+.navbar-container {
+  max-width: 1200px; margin: 0 auto;
+  height: 100%; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.navbar-logo {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 1.2rem; font-weight: 700;
+  color: var(--primary); text-decoration: none;
+}
+.logo-icon { font-size: 1.4rem; }
+
+.nav-menu {
+  display: flex; align-items: center; gap: 8px;
+}
+
+.nav-link {
+  color: var(--text-muted); text-decoration: none;
+  padding: 6px 12px; border-radius: 6px;
+  font-size: 0.9rem; font-weight: 500;
+  transition: color .2s, background .2s;
+}
+.nav-link:hover { color: var(--primary); background: var(--primary-light); }
+
+.nav-auth { display: flex; align-items: center; gap: 8px; }
+.nav-register { padding: 8px 16px; }
+
+.nav-user { display: flex; align-items: center; gap: 10px; }
+
+.user-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--primary); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.9rem;
+}
+
+.user-name { font-weight: 600; font-size: 0.9rem; }
+
+.logout-btn {
+  display: flex; align-items: center; gap: 6px;
+  background: none; border: 1.5px solid var(--border);
+  border-radius: 6px; padding: 6px 12px;
+  font-size: 0.85rem; color: var(--text-muted);
+  cursor: pointer; transition: all .2s;
+}
+.logout-btn:hover { border-color: var(--danger); color: var(--danger); }
+
+.hamburger {
+  display: none; background: none; border: none;
+  font-size: 1.4rem; cursor: pointer; color: var(--text);
+}
+
+@media (max-width: 768px) {
+  .hamburger { display: flex; }
+  .nav-menu {
+    display: none; position: absolute;
+    top: var(--navbar-h); left: 0; right: 0;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    flex-direction: column; padding: 16px 24px; gap: 4px;
+    box-shadow: var(--shadow);
+  }
+  .nav-menu.active { display: flex; }
+  .nav-link { width: 100%; }
+  .nav-user, .nav-auth { flex-direction: column; width: 100%; }
+}

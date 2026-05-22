@@ -1,0 +1,141 @@
+.home-page { overflow-x: hidden; }
+
+/* ── Hero ─────────────────────────────────────────────────────────────────── */
+.hero {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 48px; padding: 80px 48px;
+  max-width: 1200px; margin: 0 auto;
+}
+
+.hero-content { flex: 1; max-width: 560px; }
+
+.hero-title {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800; line-height: 1.15;
+  color: var(--text);
+}
+.hero-accent { color: var(--primary); }
+
+.hero-subtitle {
+  margin-top: 16px; font-size: 1.1rem;
+  color: var(--text-muted); line-height: 1.7;
+}
+
+.hero-actions {
+  display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap;
+}
+
+.hero-visual { flex: 1; max-width: 400px; }
+
+.hero-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  padding: 24px;
+  border: 1px solid var(--border);
+}
+
+.hero-card-phase {
+  font-size: 0.8rem; font-weight: 700;
+  color: var(--primary); text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+.hero-card-row {
+  display: flex; align-items: center; gap: 12px; margin-top: 8px;
+}
+
+.hero-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--primary); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+}
+.hero-avatar.teacher { background: #22c55e; }
+
+.hero-card-info strong { display: block; font-size: 0.95rem; }
+.hero-card-info span { font-size: 0.8rem; color: var(--text-muted); }
+
+.hero-card-question {
+  margin-top: 8px; padding: 10px 12px;
+  background: var(--bg); border-radius: 8px;
+  font-size: 0.85rem; display: flex;
+  justify-content: space-between; align-items: center;
+}
+.upvote-mini { color: var(--primary); font-weight: 700; font-size: 0.8rem; }
+
+.hero-card-flashcard {
+  margin-top: 8px; padding: 10px 12px;
+  background: var(--primary-light); border-radius: 8px;
+  font-size: 0.85rem; color: var(--primary-dark); font-weight: 500;
+}
+
+/* ── Features ─────────────────────────────────────────────────────────────── */
+.features-section {
+  background: var(--surface);
+  padding: 80px 48px;
+}
+
+.section-title {
+  text-align: center; font-size: 1.8rem; font-weight: 700;
+  margin-bottom: 48px; color: var(--text);
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px; max-width: 1100px; margin: 0 auto;
+}
+
+.feature-card {
+  padding: 28px; border-radius: var(--radius);
+  border: 1px solid var(--border);
+  transition: box-shadow .2s, transform .2s;
+}
+.feature-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+
+.feature-icon {
+  width: 56px; height: 56px; border-radius: 12px;
+  background: var(--primary-light); color: var(--primary);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 16px;
+}
+
+.feature-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+.feature-card p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
+
+/* ── How it works ─────────────────────────────────────────────────────────── */
+.how-section { padding: 80px 48px; max-width: 800px; margin: 0 auto; }
+
+.steps { display: flex; flex-direction: column; gap: 24px; }
+
+.step { display: flex; gap: 20px; align-items: flex-start; }
+
+.step-num {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--primary); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 1rem; flex-shrink: 0;
+}
+
+.step-content h4 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+.step-content p { color: var(--text-muted); font-size: 0.9rem; }
+
+/* ── CTA ──────────────────────────────────────────────────────────────────── */
+.cta-section {
+  text-align: center; padding: 80px 48px;
+  background: linear-gradient(135deg, var(--primary) 0%, #8b5cf6 100%);
+  color: #fff;
+}
+.cta-section h2 { font-size: 2rem; font-weight: 800; }
+.cta-section p { margin: 12px 0 28px; opacity: .85; font-size: 1.05rem; }
+.cta-section .btn-primary {
+  background: #fff; color: var(--primary);
+}
+.cta-section .btn-primary:hover { background: #f0f4ff; }
+
+@media (max-width: 768px) {
+  .hero { flex-direction: column; padding: 40px 24px; }
+  .hero-visual { display: none; }
+  .features-section, .how-section, .cta-section { padding: 48px 24px; }
+}

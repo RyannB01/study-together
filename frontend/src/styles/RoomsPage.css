@@ -1,0 +1,152 @@
+.rooms-page {
+  max-width: 1200px; margin: 0 auto;
+  padding: 40px 24px;
+}
+
+.rooms-header {
+  display: flex; align-items: flex-start;
+  justify-content: space-between; gap: 16px;
+  margin-bottom: 28px; flex-wrap: wrap;
+}
+.rooms-header h1 { font-size: 1.8rem; font-weight: 800; }
+.rooms-header p { color: var(--text-muted); margin-top: 4px; }
+
+.rooms-error {
+  display: flex; align-items: center; justify-content: space-between;
+  background: #fef2f2; border: 1px solid #fecaca;
+  color: #dc2626; border-radius: 8px;
+  padding: 10px 14px; margin-bottom: 16px;
+}
+.rooms-error button { background: none; border: none; cursor: pointer; color: #dc2626; }
+
+.rooms-search {
+  position: relative; margin-bottom: 28px;
+}
+.rooms-search .search-icon {
+  position: absolute; left: 14px; top: 50%;
+  transform: translateY(-50%); color: var(--text-muted);
+}
+.rooms-search input { padding-left: 42px; padding-right: 40px; }
+.clear-search {
+  position: absolute; right: 12px; top: 50%;
+  transform: translateY(-50%);
+  background: none; border: none; cursor: pointer;
+  color: var(--text-muted);
+}
+
+/* Grid */
+.rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.room-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  transition: box-shadow .2s, transform .2s;
+}
+.room-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+
+.room-card-header {
+  display: flex; justify-content: space-between;
+  align-items: center; margin-bottom: 12px;
+}
+
+.phase-tag {
+  font-size: 0.75rem; font-weight: 700;
+  padding: 3px 10px; border-radius: 20px;
+}
+.phase-teaching { background: #dbeafe; color: #1d4ed8; }
+.phase-qa { background: #fef3c7; color: #92400e; }
+.phase-flashcards { background: #dcfce7; color: #166534; }
+
+.room-participants {
+  display: flex; align-items: center; gap: 4px;
+  font-size: 0.85rem; color: var(--text-muted);
+}
+
+.room-card-name { font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }
+.room-card-topic { color: var(--primary); font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; }
+.room-card-desc { color: var(--text-muted); font-size: 0.85rem; line-height: 1.5; margin-bottom: 16px; }
+
+.room-card-footer {
+  display: flex; align-items: center;
+  justify-content: space-between; margin-top: 16px;
+  padding-top: 16px; border-top: 1px solid var(--border);
+}
+
+.room-creator { display: flex; align-items: center; gap: 8px; }
+.creator-avatar {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--primary-light); color: var(--primary);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.8rem;
+}
+.room-creator span { font-size: 0.85rem; color: var(--text-muted); }
+
+.join-btn {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--primary); color: #fff;
+  border: none; border-radius: 8px;
+  padding: 8px 16px; font-size: 0.85rem; font-weight: 600;
+  cursor: pointer; transition: background .2s;
+}
+.join-btn:hover { background: var(--primary-dark); }
+
+/* Skeleton */
+.rooms-loading { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.room-skeleton {
+  height: 200px; border-radius: var(--radius);
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+/* Empty */
+.rooms-empty {
+  text-align: center; padding: 80px 24px;
+  color: var(--text-muted);
+}
+.rooms-empty svg { margin-bottom: 16px; opacity: .4; }
+.rooms-empty h3 { font-size: 1.2rem; margin-bottom: 16px; }
+
+/* Modal */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(0,0,0,.5);
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+}
+
+.modal {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  width: 100%; max-width: 480px;
+  max-height: 90vh; overflow-y: auto;
+}
+
+.modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 24px; border-bottom: 1px solid var(--border);
+}
+.modal-header h2 { font-size: 1.2rem; font-weight: 700; }
+.modal-close {
+  background: none; border: none; cursor: pointer;
+  font-size: 1.2rem; color: var(--text-muted);
+  padding: 4px;
+}
+
+.create-form {
+  padding: 24px;
+  display: flex; flex-direction: column; gap: 18px;
+}
+
+.modal-actions {
+  display: flex; gap: 12px; justify-content: flex-end;
+  padding-top: 8px;
+}
